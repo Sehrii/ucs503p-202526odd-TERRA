@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visiting Places</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        h1, h3 {
+            text-align: center;
+            color: #333;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .sight {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .sight h4 {
+            margin: 0;
+            font-size: 20px;
+            color: #2c3e50;
+        }
+        .sight p {
+            margin: 5px 0;
+            color: #7f8c8d;
+        }
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .button:hover {
+            background-color: #2980b9;
+        }
+        .pagination {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .pagination a {
+            text-decoration: none;
+            color: #3498db;
+            padding: 10px 15px;
+            border: 1px solid #3498db;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        .pagination a:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #3498db;
+        }
+        .back-link:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Visiting Places in {{ city }}</h1>
+    <h3>User: {{ user }}</h3>
+
+    <div class="container">
+        {% for sight in sights %}
+            <div class="sight">
+                <h4>{{ sight[1] }}</h4>
+                <p>Ticket Price: ₹{{ sight[3] }}</p>
+                <p>Timings: {{ sight[4] }}</p>
+                <p>Crowd Level: {{ sight[2] }}</p>
+
+                <form method="POST">
+                    <input type="hidden" name="selected_sight_id" value="{{ sight[0] }}">
+                    <button type="submit" class="button">Select</button>
+                </form>
+            </div>
+        {% else %}
+            <p>No sights available.</p>
+        {% endfor %}
+
+        {% if has_more %}
+            <div class="pagination">
+                <a href="{{ url_for('visiting_places', user=user, city=city, page=page + 1) }}">Next Page</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <a href="/HOME/{{user}}" class="back-link">Back to Home</a>
+</body>
+</html>

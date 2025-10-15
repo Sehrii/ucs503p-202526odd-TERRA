@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block box %}
+<h2>{{ user }}'s Visit History</h2>
+
+{% if history_rows %}
+<table>
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Specialty</th>
+            <th>Visited On</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in history_rows %}
+        <tr>
+            <td>{{ item[0] }}</td>  <!-- Market or Sight -->
+            <td>{{ item[1] }}</td>  <!-- Name -->
+            <td>{{ item[2] or 'N/A' }}</td>  <!-- Type (may be NULL) -->
+            <td>{{ item[3] or 'N/A' }}</td>  <!-- Specialty (may be NULL) -->
+            <td>{{ item[4] }}</td>  <!-- Date -->
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No visit history available for {{ user }}.</p>
+{% endif %}
+
+<style>
+    table {
+        width: 90%;
+        margin: 20px auto;
+        border-collapse: collapse;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+    th {
+        background-color: #007BFF;
+        color: white;
+    }
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    h2 {
+        text-align: center;
+    }
+</style>
+{% endblock %}

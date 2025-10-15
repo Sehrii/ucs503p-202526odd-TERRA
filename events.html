@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events in {{ city }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        h1, h3 {
+            text-align: center;
+            color: #333;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .event {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .event h4 {
+            margin: 0;
+            font-size: 20px;
+            color: #2c3e50;
+        }
+        .event p {
+            margin: 5px 0;
+            color: #7f8c8d;
+        }
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .button:hover {
+            background-color: #2980b9;
+        }
+        .pagination {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .pagination a {
+            text-decoration: none;
+            color: #3498db;
+            padding: 10px 15px;
+            border: 1px solid #3498db;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        .pagination a:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #3498db;
+        }
+        .back-link:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Events in {{ city|capitalize }}</h1>
+    <h3>User: {{ user }}</h3>
+
+    <div class="container">
+        {% if events %}
+            {% for event in events %}
+                <div class="event">
+                    <h4>{{ event[1] }}</h4>
+                    <p><strong>Ticket Price:</strong> ₹{{ event[3] }}</p>
+                    <p><strong>Timings:</strong> {{ event[4] }}</p>
+                    <p><strong>Crowd Level:</strong> {{ event[2] }}</p>
+
+                    <form method="POST">
+                        <input type="hidden" name="selected_event_id" value="{{ event[0] }}">
+                        <button type="submit" class="button">Select This Event</button>
+                    </form>
+                </div>
+            {% endfor %}
+
+            {% if has_more %}
+                <div class="pagination">
+                    <a href="{{ url_for('visiting_places', user=user, city=city, page=page + 1) }}">Next Event →</a>
+                </div>
+            {% else %}
+                <p style="text-align: center; color: #999; margin-top: 20px;">No more events to show.</p>
+            {% endif %}
+        {% else %}
+            <p style="text-align: center; color: #999;">No events available for this city.</p>
+        {% endif %}
+    </div>
+
+    <a href="/HOME/{{user}}" class="back-link">← Back to Home</a>
+</body>
+</html>

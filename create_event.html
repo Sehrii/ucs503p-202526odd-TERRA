@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Event</title>
+  <script>
+    function showSubOptions() {
+      const category = document.getElementById("category").value;
+      const sportsOptions = document.getElementById("sports-options");
+      const partyOptions = document.getElementById("party-options");
+      const kittyOptions = document.getElementById("kitty-options");
+
+      // Hide all first
+      sportsOptions.style.display = "none";
+      partyOptions.style.display = "none";
+      kittyOptions.style.display = "none";
+
+      // Show based on selected category
+      if (category === "sports") {
+        sportsOptions.style.display = "block";
+      } else if (category === "party") {
+        partyOptions.style.display = "block";
+      } else if (category === "kitty") {
+        kittyOptions.style.display = "block";
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f8f8f8;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center;">Create New Event</h2>
+
+  <form method="POST" action="/create_event">
+    <label>Event Name:</label>
+    <input type="text" name="event_name" required>
+
+    <label>Event Category:</label>
+    <select id="category" name="category" onchange="showSubOptions()" required>
+      <option value="">-- Select --</option>
+      <option value="sports">Sports</option>
+      <option value="party">Party</option>
+      <option value="kitty">Kitty Party</option>
+    </select>
+
+    <!-- Sports Options -->
+    <div id="sports-options" class="hidden">
+      <label>Type of Sport:</label>
+      <select name="sport_type">
+        <option value="football">Football</option>
+        <option value="cricket">Cricket</option>
+        <option value="badminton">Badminton</option>
+        <option value="basketball">Basketball</option>
+      </select>
+    </div>
+
+    <!-- Party Options -->
+    <div id="party-options" class="hidden">
+      <label>Party Type:</label>
+      <select name="party_type">
+        <option value="birthday">Birthday</option>
+        <option value="college">College</option>
+        <option value="club">Club</option>
+        <option value="private">Private</option>
+      </select>
+    </div>
+
+    <!-- Kitty Options -->
+    <div id="kitty-options" class="hidden">
+      <label>Kitty Party Theme:</label>
+      <select name="kitty_theme">
+        <option value="traditional">Traditional</option>
+        <option value="modern">Modern</option>
+        <option value="costume">Costume</option>
+      </select>
+    </div>
+
+    <label>Date:</label>
+    <input type="date" name="date" required>
+
+    <label>Short Description:</label>
+    <textarea name="description" rows="4" placeholder="Brief summary of your event..."></textarea>
+
+    <label><strong>Detailed Project/Event Description:</strong></label>
+    <textarea name="project_description" rows="10" placeholder="Describe your project or event in detail here. This will help users understand your event and will be used by the AI chat system for event-related queries."></textarea>
+
+    <button type="submit">Create Event</button>
+  </form>
+
+</body>
+</html>

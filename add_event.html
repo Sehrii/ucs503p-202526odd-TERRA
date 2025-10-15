@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Event</title>
+    <style>
+        form {
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <form method="POST" action="/add_event">
+        <h2>Add New Event</h2>
+
+        <label for="name">Event Name</label>
+        <input type="text" name="name" required>
+
+        <label for="city">City</label>
+        <select name="city" required>
+            {% for city in cities %}
+            <option value="{{ city[0] }}">{{ city[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="preference">Preference Type</label>
+        <select name="preference" required>
+            {% for pref in preferences %}
+            <option value="{{ pref }}">{{ pref }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="crowd_level">Crowd Level</label>
+        <input type="text" name="crowd_level" required>
+
+        <label for="ticket_price">Ticket Price</label>
+        <input type="number" name="ticket_price" required>
+
+        <label for="timings">Timings</label>
+        <input type="text" name="timings" required>
+
+        <input type="submit" value="Add Event">
+
+        {% if request.args.get('success') %}
+        <p style="color:green;">Event added successfully!</p>
+        {% endif %}
+    </form>
+</body>
+</html>

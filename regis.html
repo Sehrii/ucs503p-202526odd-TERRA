@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Preference Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+    }
+    table {
+      border-collapse: collapse;
+      margin: 40px auto;
+      width: 70%;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+      text-align: left;
+      padding: 12px;
+      font-size: 20px;
+    }
+    td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #ddd;
+      vertical-align: top;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    input[type="checkbox"], input[type="radio"] {
+      margin-right: 8px;
+    }
+    textarea {
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 6px;
+    }
+    .submit-row {
+      text-align: center;
+      background-color: #f2f2f2;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <form action="/submit_preferences" method="POST">
+    <table>
+      <tr>
+        <th colspan="2">User Preferences Form</th>
+      </tr>
+
+      <tr>
+        <td><strong>Age Group:</strong></td>
+        <td>
+          <select name="age_group" required>
+            <option value="">-- Select Age Group --</option>
+            <option value="15-18">15-18</option>
+            <option value="19-25">19-25</option>
+            <option value="25-30">25-30</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Party Person:</strong></td>
+        <td>
+          <label><input type="radio" name="party_person" value="yes" required> Yes</label>
+          <label><input type="radio" name="party_person" value="no"> No</label>
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Drink:</strong></td>
+        <td>
+          <label><input type="radio" name="drink" value="yes" required> Yes</label>
+          <label><input type="radio" name="drink" value="no"> No</label>
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Religion:</strong></td>
+        <td>
+          <select name="religion" required>
+            <option value="">-- Select Religion --</option>
+            <option value="Hindu">Hindu</option>
+            <option value="Muslim">Muslim</option>
+            <option value="Christian">Christian</option>
+            <option value="Sikh">Sikh</option>
+            <option value="Buddhist">Buddhist</option>
+            <option value="Jain">Jain</option>
+            <option value="Atheist">Atheist</option>
+            <option value="Other">Other</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Interested in Sports:</strong></td>
+        <td>
+          <label><input type="checkbox" name="sports" value="cricket">Cricket</label><br>
+          <label><input type="checkbox" name="sports" value="football">Football</label><br>
+          <label><input type="checkbox" name="sports" value="basketball">Basketball</label><br>
+          <label><input type="checkbox" name="sports" value="badminton">Badminton</label><br>
+          <label><input type="checkbox" name="sports" value="tennis">Tennis</label><br>
+          <label><input type="checkbox" name="sports" value="table_tennis">Table Tennis</label><br>
+          <label><input type="checkbox" name="sports" value="swimming">Swimming</label><br>
+          <label><input type="checkbox" name="sports" value="marathon">Marathon</label>
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Social Causes (India):</strong></td>
+        <td>
+          <label><input type="checkbox" name="causes" value="education">Education for All</label><br>
+          <label><input type="checkbox" name="causes" value="environment">Environment Protection</label><br>
+          <label><input type="checkbox" name="causes" value="women_safety">Women Safety</label><br>
+          <label><input type="checkbox" name="causes" value="animal_welfare">Animal Welfare</label><br>
+          <label><input type="checkbox" name="causes" value="poverty">Poverty Reduction</label><br>
+          <label><input type="checkbox" name="causes" value="healthcare">Healthcare Awareness</label>
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Preferred Places:</strong></td>
+        <td>
+          <label><input type="checkbox" name="places" value="parks">Parks</label><br>
+          <label><input type="checkbox" name="places" value="historical">Historical</label><br>
+          <label><input type="checkbox" name="places" value="religious">Religious</label><br>
+          <label><input type="checkbox" name="places" value="architecture">Architecture</label>
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Interest in Cultural Activities:</strong></td>
+        <td>
+          <label><input type="checkbox" name="cultural" value="dance">Dance</label><br>
+          <label><input type="checkbox" name="cultural" value="music">Music</label><br>
+          <label><input type="checkbox" name="cultural" value="drama">Drama</label><br>
+          <label><input type="checkbox" name="cultural" value="fine_arts">Fine Arts</label>
+        </td>
+      </tr>
+
+      <tr class="submit-row">
+        <td colspan="2">
+          <button type="submit">Submit Preferences</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+
+</body>
+</html>

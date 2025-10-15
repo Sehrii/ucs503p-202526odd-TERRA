@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Top Market Recommendations</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e1f0ff;
+        }
+
+        .button-group {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .select-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .next-btn {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hi {{ user }}! Here is your Market Recommendation</h1>
+
+        {% if markets %}
+        <form method="POST">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Specialty</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for market in markets %}
+                    <tr>
+                        <td>{{ market[1] }}</td>
+                        <td>{{ market[2] }}</td>
+                        <td>{{ market[3] }}</td>
+                        <td>{{ market[4] }}</td>
+                    </tr>
+                    <input type="hidden" name="selected_market_id" value="{{ market[0] }}">
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="button-group">
+                <button type="submit" class="select-btn">Select</button>
+                <a href="{{ url_for('marketplace', user=user, city=city, page=page + 1) }}">
+                    <button type="button" class="next-btn">Next</button>
+                </a>
+            </div>
+        </form>
+        {% else %}
+        <p>No more markets to show.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

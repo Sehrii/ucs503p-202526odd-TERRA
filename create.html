@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block box %}
+<br>
+<style>
+    /* Style the form */
+    form {
+        width: 400px;
+        margin: 0 auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+    }
+
+    /* Style the labels */
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    /* Style the input fields */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    /* Style the checkboxes */
+    input[type="checkbox"] {
+        margin-right: 5px;
+    }
+
+    /* Style the submit button */
+    input[type="submit"] {
+        padding: 10px 20px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #45a049;
+    }
+</style>
+
+<form action="/create" method="POST">
+    <label for="username">USERNAME</label>
+    <input type="text" name="username" required><br><br>
+
+    <label for="name">NAME</label>
+    <input type="text" name="name" required><br><br>
+
+    <label for="email">EMAIL</label>
+    <input type="email" name="email" required><br><br>
+
+    <label for="password">PASSWORD</label>
+    <input type="password" name="pass" required><br><br>
+
+    <label>Select your preferences:</label><br>
+    {% for pref in preferences %}
+        <input type="checkbox" name="preferences[]" value="{{ pref.preference_id }}"> {{ pref.preference_type }}<br>
+    {% endfor %}
+    <br>
+
+    <input type="submit" name="sub_bttn" value="Register">
+</form>
+{% endblock %}
